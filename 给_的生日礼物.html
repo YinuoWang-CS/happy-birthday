@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给🍊的生日惊喜 🎁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playful Chinese + Elegant Serif + Rounded English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Nunito:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-blush: #ffe4ec;
+            --cream-warm: #fffaf3;
+            --peach-soft: #ffebd9;
+            --gold-champagne: #d9a760;
+            --rose-deep: #d65a75;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'Nunito', sans-serif;
+            background: radial-gradient(circle at 20% 20%, #fff5f8 0%, #ffe6ee 45%, #ffefe0 85%, #fff9f2 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            overflow: hidden;
+            color: #633b48;
+            user-select: none;
+        }
+
+        .font-cute {
+            font-family: 'ZCOOL KuaiLe', 'Noto Serif SC', cursive;
+        }
+
+        /* Soft Ambient Bokeh Background */
+        .bokeh-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bokeh-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(36px);
+            opacity: 0.5;
+            animation: driftOrb 12s infinite ease-in-out alternate;
+        }
+
+        @keyframes driftOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.12); }
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(214, 90, 117, 0.12);
+        }
+
+        /* ================= STAGE 1: PLAYFUL GIFT BOX ================= */
+        #giftStage {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        #giftContainer {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: left 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.35s ease;
+            will-change: left, top, transform;
+        }
+
+        /* Gentle Idle Wiggle */
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-4deg) scale(1.03, 0.97); }
+            40% { transform: rotate(4deg) scale(0.98, 1.03); }
+            60% { transform: rotate(-2.5deg) scale(1.01, 0.99); }
+            80% { transform: rotate(2deg) scale(1); }
+        }
+
+        .gift-wiggle {
+            animation: giftWiggle 2.2s infinite ease-in-out;
+        }
+
+        /* Squish Jump Effect */
+        @keyframes squishJump {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.22, 0.78); }
+            60% { transform: scale(0.86, 1.18); }
+            100% { transform: scale(1, 1); }
+        }
+
+        .gift-squish {
+            animation: squishJump 0.42s ease-out;
+        }
+
+        /* Excited Shake Before Opening */
+        @keyframes excitedShake {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            15% { transform: translateX(-7px) rotate(-6deg) scale(1.05); }
+            30% { transform: translateX(7px) rotate(6deg) scale(1.06); }
+            45% { transform: translateX(-8px) rotate(-7deg) scale(1.08); }
+            60% { transform: translateX(8px) rotate(7deg) scale(1.08); }
+            75% { transform: translateX(-5px) rotate(-4deg) scale(1.05); }
+            90% { transform: translateX(5px) rotate(4deg) scale(1.02); }
+        }
+
+        .gift-shake {
+            animation: excitedShake 0.65s ease-in-out forwards;
+        }
+
+        /* Lid Pop-Off Animation */
+        .gift-lid {
+            transform-origin: center bottom;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+        }
+
+        .lid-opened .gift-lid {
+            transform: translateY(-75px) rotate(-22deg) scale(1.08);
+            opacity: 0;
+        }
+
+        /* ================= STAGE 2: BIRTHDAY CAKE ================= */
+        #cakeStage {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #cakeStage.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes cakePopOut {
+            0% { transform: translateY(85px) scale(0.25); opacity: 0; }
+            55% { transform: translateY(-18px) scale(1.1); opacity: 1; }
+            78% { transform: translateY(6px) scale(0.96); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .cake-pop {
+            animation: cakePopOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Realistic Single Candle Flame */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 10px rgba(255, 179, 71, 0.9)); }
+            25% { transform: scale(1.08, 0.93) rotate(2.5deg); filter: drop-shadow(0 0 14px rgba(255, 195, 90, 1)); }
+            50% { transform: scale(0.94, 1.09) rotate(-1.5deg); filter: drop-shadow(0 0 9px rgba(255, 160, 60, 0.85)); }
+            75% { transform: scale(1.04, 0.97) rotate(2deg); filter: drop-shadow(0 0 13px rgba(255, 185, 80, 0.95)); }
+        }
+
+        .candle-flame {
+            transform-origin: 120px 62px;
+            animation: flameFlicker 0.8s infinite ease-in-out;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        /* Curling White Smoke Puff */
+        @keyframes smokeCurl {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+            25% { opacity: 0.85; transform: translate(-4px, -12px) scale(0.9); }
+            60% { opacity: 0.55; transform: translate(6px, -28px) scale(1.4); }
+            100% { opacity: 0; transform: translate(-3px, -48px) scale(2); }
+        }
+
+        .smoke-curl {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-curl.rising {
+            animation: smokeCurl 1.1s ease-out forwards;
+        }
+
+        /* ================= STAGE 3 & 4: UNFOLDING GREETING CARD ================= */
+        #cardStage {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #cardStage.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Card Unfold Animation */
+        @keyframes unfoldCard {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(-55deg) scale(0.75) translateY(30px);
+            }
+            65% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(6deg) scale(1.02) translateY(-4px);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0deg) scale(1) translateY(0);
+            }
+        }
+
+        .greeting-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(155deg, #fffdf9 0%, #fff4f7 55%, #ffeedd 100%);
+            border: 2px solid #e6c28b;
+            border-radius: 1.75rem;
+            box-shadow:
+                0 20px 50px rgba(214, 90, 117, 0.18),
+                0 6px 18px rgba(217, 167, 96, 0.15),
+                inset 0 0 0 6px rgba(255, 255, 255, 0.75);
+            overflow: hidden;
+            transform-origin: center top;
+        }
+
+        .greeting-card.unfolded {
+            animation: unfoldCard 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Subtle Paper Texture Overlay */
+        .greeting-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(217, 167, 96, 0.12) 1px, transparent 1px);
+            background-size: 16px 16px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-text-reveal {
+            opacity: 0;
+            animation: textReveal 0.8s ease forwards;
+        }
+
+        /* ================= CONTINUOUS FLOATING DECORATIONS ================= */
+        #ambientLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 28; /* Behind the card (z-30) so it never obstructs reading */
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Glossy Pink Translucent Bubble */
+        .pink-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 182, 206, 0.45) 45%, rgba(255, 138, 174, 0.22) 100%);
+            border: 1.2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: inset -2px -3px 6px rgba(255, 138, 174, 0.25), 0 4px 12px rgba(255, 160, 190, 0.2);
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        /* Floating Cute Emoji Item (Hearts, Flowers, Cakes) */
+        .float-emoji {
+            position: absolute;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(214, 90, 117, 0.18));
+            will-change: transform, opacity;
+        }
+
+        /* Pop-in + Endless Gentle Drift Upwards */
+        @keyframes popAndFloat {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0) rotate(0deg);
+            }
+            12% {
+                opacity: 0.95;
+                transform: translate(calc(var(--dx) * 0.15), calc(var(--dy) * 0.15)) scale(1.18) rotate(calc(var(--rot) * 0.2));
+            }
+            22% {
+                opacity: 0.92;
+                transform: translate(calc(var(--dx) * 0.28), calc(var(--dy) * 0.28)) scale(0.95) rotate(calc(var(--rot) * 0.35));
+            }
+            82% {
+                opacity: 0.85;
+                transform: translate(calc(var(--dx) * 0.88), calc(var(--dy) * 0.88)) scale(1.04) rotate(calc(var(--rot) * 0.85));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0.75) rotate(var(--rot));
+            }
+        }
+
+        /* Toast Bubble */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Music Spin */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning {
+            animation: spinSlow 4.5s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dreamy Pastel Bokeh Background -->
+    <div class="bokeh-bg" aria-hidden="true">
+        <div class="bokeh-orb w-64 h-64 bg-pink-200 -top-12 -left-12"></div>
+        <div class="bokeh-orb w-72 h-72 bg-amber-100 top-1/4 -right-16" style="animation-delay: -4s;"></div>
+        <div class="bokeh-orb w-60 h-60 bg-rose-200 bottom-10 left-1/4" style="animation-delay: -7s;"></div>
+        <div class="bokeh-orb w-56 h-56 bg-orange-100 -bottom-12 right-6" style="animation-delay: -2s;"></div>
+    </div>
+
+    <!-- Sparkle & Confetti Canvas -->
+    <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Continuous Floating Decorations Layer (Bubbles, Hearts, Flowers, Cakes) -->
+    <div id="ambientLayer" aria-hidden="true"></div>
+
+    <!-- Floating Music Button (Top-Right) -->
+    <button id="musicBtn" aria-label="切换音乐"
+        class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full glass flex items-center justify-center text-xl shadow-md hover:scale-105 active:scale-95 transition-transform">
+        <span id="musicIcon">🔇</span>
+    </button>
+
+    <!-- Playful Floating Toast Bubble -->
+    <div id="toast"
+        class="fixed top-16 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full glass text-rose-600 font-cute text-base tracking-wide whitespace-nowrap shadow-lg border border-pink-200">
+        嘿嘿，没抓到！再试一次~
+    </div>
+
+    <!-- ================= STAGE 1: PLAYFUL JUMPING GIFT BOX ================= -->
+    <section id="giftStage">
+        <div id="giftContainer" role="button" tabindex="0" aria-label="点开你的生日礼物">
+            <div id="giftBoxWrap" class="gift-wiggle relative">
+                <!-- Soft Golden Glow -->
+                <div class="absolute inset-0 rounded-full bg-amber-200/45 blur-2xl scale-110 pointer-events-none"></div>
+
+                <!-- Cute Pastel Pink & Gold Gift Box SVG -->
+                <svg viewBox="0 0 180 175" class="w-36 h-36 sm:w-44 sm:h-44 relative z-10 drop-shadow-xl">
+                    <defs>
+                        <linearGradient id="boxBody" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffb3c6"/>
+                            <stop offset="100%" stop-color="#ff758f"/>
+                        </linearGradient>
+                        <linearGradient id="ribbonGold" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffe8a3"/>
+                            <stop offset="100%" stop-color="#f3c063"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Soft Ground Shadow -->
+                    <ellipse cx="90" cy="158" rx="58" ry="10" fill="rgba(214, 90, 117, 0.16)"/>
+
+                    <!-- Box Base -->
+                    <rect x="34" y="74" width="112" height="78" rx="14" fill="url(#boxBody)"/>
+                    <!-- Cute Polka Dots -->
+                    <circle cx="52" cy="96" r="4" fill="#ffe4ec" opacity="0.7"/>
+                    <circle cx="128" cy="96" r="4" fill="#ffe4ec" opacity="0.7"/>
+                    <circle cx="52" cy="130" r="4" fill="#ffe4ec" opacity="0.7"/>
+                    <circle cx="128" cy="130" r="4" fill="#ffe4ec" opacity="0.7"/>
+                    <!-- Vertical Ribbon -->
+                    <rect x="78" y="74" width="24" height="78" fill="url(#ribbonGold)"/>
+                    <!-- Horizontal Ribbon -->
+                    <rect x="34" y="105" width="112" height="16" fill="url(#ribbonGold)" opacity="0.9"/>
+
+                    <!-- Gift Lid & Bow -->
+                    <g class="gift-lid">
+                        <!-- Ribbon Bow Loops -->
+                        <path d="M90 54 C68 20, 32 34, 56 54 C68 63, 84 58, 90 54 Z" fill="#f7c873" stroke="#e5ae52" stroke-width="1.5"/>
+                        <path d="M90 54 C112 20, 148 34, 124 54 C112 63, 96 58, 90 54 Z" fill="#f7c873" stroke="#e5ae52" stroke-width="1.5"/>
+                        <circle cx="90" cy="54" r="8.5" fill="#fff0be" stroke="#e5ae52" stroke-width="1.5"/>
+                        <!-- Lid Rectangle -->
+                        <rect x="24" y="52" width="132" height="28" rx="10" fill="#ff8fa3"/>
+                        <rect x="78" y="52" width="24" height="28" fill="url(#ribbonGold)"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Hint Label -->
+            <p id="giftHint"
+                class="mt-3 px-4 py-1.5 rounded-full glass font-cute text-rose-600 text-base sm:text-lg tracking-wide shadow-sm">
+                点开你的生日礼物 🎁
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= STAGE 2: BIRTHDAY CAKE WITH ONE LIT CANDLE ================= -->
+    <section id="cakeStage">
+        <div id="cakeWrap" role="button" tabindex="0" aria-label="点一下蜡烛吹灭它"
+            class="relative cursor-pointer flex flex-col items-center p-3 transition-transform duration-200 active:scale-95">
+
+            <!-- Layered Pastel Cake SVG with EXACTLY ONE Lit Candle -->
+            <svg viewBox="0 0 240 235" class="w-60 h-60 sm:w-68 sm:h-68 drop-shadow-xl">
+                <!-- Plate -->
+                <ellipse cx="120" cy="208" rx="94" ry="17" fill="#fffaf5" stroke="#f3c6d0" stroke-width="2.5"/>
+                <ellipse cx="120" cy="205" rx="76" ry="11" fill="#ffe4ec"/>
+
+                <!-- Bottom Cake Tier -->
+                <rect x="44" y="148" width="152" height="54" rx="16" fill="#ffd6e0"/>
+                <!-- Cream Drip Bottom -->
+                <path d="M44 162 Q62 178 80 162 T116 162 T152 162 T196 162 L196 156 Q196 148 182 148 L58 148 Q44 148 44 156 Z" fill="#fffaf3"/>
+                <!-- Sprinkles -->
+                <circle cx="68" cy="184" r="3.5" fill="#f7c873"/>
+                <circle cx="94" cy="186" r="3.5" fill="#ffffff"/>
+                <circle cx="120" cy="184" r="3.5" fill="#ff8fa3"/>
+                <circle cx="146" cy="186" r="3.5" fill="#ffffff"/>
+                <circle cx="172" cy="184" r="3.5" fill="#f7c873"/>
+
+                <!-- Top Cake Tier -->
+                <rect x="68" y="102" width="104" height="48" rx="14" fill="#ffb8c9"/>
+                <!-- Cream Drip Top -->
+                <path d="M68 116 Q82 129 96 116 T124 116 T152 116 T172 116 L172 110 Q172 102 158 102 L82 102 Q68 102 68 110 Z" fill="#fffdf9"/>
+
+                <!-- Cute Orange & Strawberry Toppings (for 🍊!) -->
+                <!-- Little Orange Slice Left -->
+                <circle cx="88" cy="100" r="8" fill="#ffa94d" stroke="#fff4e6" stroke-width="2"/>
+                <circle cx="88" cy="100" r="3" fill="#ffd8a8"/>
+                <!-- Cute Strawberry Right -->
+                <path d="M146 105 C142 96, 150 90, 154 94 C158 90, 166 96, 162 105 C159 110, 149 110, 146 105 Z" fill="#ff6b81"/>
+                <path d="M150 93 L154 96 L158 93" stroke="#51cf66" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                <!-- EXACTLY ONE CANDLE -->
+                <rect x="114" y="64" width="12" height="38" rx="4" fill="#fff3c4" stroke="#e8b86d" stroke-width="1.5"/>
+                <!-- Diagonal Pastel Stripes on Candle -->
+                <path d="M114 74 L126 70 M114 84 L126 80 M114 94 L126 90" stroke="#ff8fa3" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Candle Wick -->
+                <line x1="120" y1="64" x2="120" y2="57" stroke="#6b4f4b" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Warm Flickering Flame -->
+                <g id="candleFlame" class="candle-flame">
+                    <!-- Outer Soft Glow -->
+                    <circle cx="120" cy="44" r="18" fill="rgba(255, 200, 90, 0.28)"/>
+                    <!-- Outer Flame -->
+                    <path d="M120 26 Q131 42 120 57 Q109 42 120 26 Z" fill="#ff9f43"/>
+                    <!-- Inner Bright Flame -->
+                    <path d="M120 35 Q125 45 120 55 Q115 45 120 35 Z" fill="#fff6b8"/>
+                </g>
+
+                <!-- Curling White Smoke Puff (Hidden until blown out) -->
+                <g id="candleSmoke" class="smoke-curl">
+                    <path d="M120 56 Q113 46 121 37 Q128 28 119 18" fill="none" stroke="#e5dce0" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="120" cy="48" r="5" fill="#ebe3e6" opacity="0.8"/>
+                    <circle cx="117" cy="36" r="7" fill="#f2ecef" opacity="0.65"/>
+                </g>
+            </svg>
+
+            <!-- Gentle Prompt -->
+            <p id="cakePrompt"
+                class="mt-2 px-5 py-2 rounded-full glass font-cute text-rose-600 text-base sm:text-lg tracking-wide shadow-sm animate-pulse">
+                许个愿，点一下蜡烛吹灭它吧 ✨
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= STAGE 3 & 4: UNFOLDING GREETING CARD ================= -->
+    <section id="cardStage">
+        <article id="greetingCard" class="greeting-card p-6 sm:p-9">
+            <!-- Top Ribbon Bow Accent -->
+            <div class="flex justify-center mb-4">
+                <div class="px-4 py-1 rounded-full bg-pink-100/90 border border-pink-200 text-rose-500 text-xs sm:text-sm font-cute tracking-widest flex items-center gap-1.5 shadow-sm">
+                    <span>🎀</span>
+                    <span>HAPPY BIRTHDAY</span>
+                    <span>🎀</span>
+                </div>
+            </div>
+
+            <!-- Decorative Corner Sparkles -->
+            <span class="absolute top-4 left-5 text-amber-400/80 text-lg select-none">✦</span>
+            <span class="absolute top-4 right-5 text-amber-400/80 text-lg select-none">✦</span>
+            <span class="absolute bottom-4 left-5 text-pink-300/90 text-lg select-none">✿</span>
+            <span class="absolute bottom-4 right-5 text-pink-300/90 text-lg select-none">✿</span>
+
+            <!-- Exact Greeting Text -->
+            <div class="relative z-10 space-y-4">
+                <h1 class="card-text-reveal font-bold text-xl sm:text-2xl text-rose-700 tracking-wide" style="animation-delay: 0.35s;">
+                    亲爱的🍊：
+                </h1>
+
+                <p class="card-text-reveal text-base sm:text-lg leading-loose text-rose-950/90 tracking-wide indent-8" style="animation-delay: 0.6s;">
+                    新的一岁，愿你永远自由、热烈、被温柔包围；愿你吃不胖、睡得香、钱包鼓鼓，所有想做的事都能如愿以偿，所有走过的路都开满鲜花。
+                </p>
+
+                <div class="card-text-reveal pt-3 text-right" style="animation-delay: 0.9s;">
+                    <p class="font-bold text-lg sm:text-xl text-rose-600 tracking-wider">
+                        爱你的诺诺
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Subtle Replay Button -->
+        <button id="replayBtn"
+            class="mt-6 px-6 py-2.5 rounded-full glass text-rose-500 hover:text-rose-600 font-cute text-base tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all">
+            再玩一次 🎁
+        </button>
+    </section>
+
+    <script>
+        /* ==========================================================================
+           1. WEB AUDIO API (Music Box "Happy Birthday" + Cute Sound Effects)
+           ========================================================================== */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimer = null;
+        let noteIdx = 0;
+
+        // Happy Birthday Melody [Hz, beats]
+        const birthdayMelody = [
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+            [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.5],
+            [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.5]
+        ];
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.12, slideTo = null) {
+            try {
+                ensureAudioCtx();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                if (slideTo) {
+                    osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                }
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) { /* Ignore audio restrictions */ }
+        }
+
+        // Cute Boing / Jump Sound
+        function playJumpSound() {
+            playTone(320, 0.22, 'sine', 0.16, 680);
+        }
+
+        // Gift Pop Open Sound
+        function playPopOpenSound() {
+            playTone(440, 0.15, 'triangle', 0.15, 880);
+            setTimeout(() => playTone(659.25, 0.25, 'sine', 0.14), 90);
+            setTimeout(() => playTone(880, 0.35, 'sine', 0.14), 180);
+        }
+
+        // Gentle Magical Chime when Candle Goes Out
+        function playChimeSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((n, i) => {
+                setTimeout(() => playTone(n, 0.55, 'sine', 0.11), i * 85);
+            });
+        }
+
+        function scheduleMusicNote() {
+            if (!isMusicPlaying) return;
+            const [freq, beats] = birthdayMelody[noteIdx];
+            const beatMs = 450;
+            playTone(freq, (beats * beatMs) / 1000, 'sine', 0.09);
+            noteIdx = (noteIdx + 1) % birthdayMelody.length;
+            musicTimer = setTimeout(scheduleMusicNote, beats * beatMs);
+        }
+
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+
+        function startMusic() {
+            if (isMusicPlaying) return;
+            ensureAudioCtx();
+            isMusicPlaying = true;
+            musicIcon.textContent = '🎵';
+            musicIcon.classList.add('spinning');
+            scheduleMusicNote();
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            clearTimeout(musicTimer);
+            musicIcon.textContent = '🔇';
+            musicIcon.classList.remove('spinning');
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) stopMusic();
+            else startMusic();
+        });
+
+        /* ==========================================================================
+           2. CANVAS SPARKLES & CONFETTI BURSTS
+           ========================================================================== */
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        const pastelPalette = ['#ff8fa3', '#ffb3c6', '#ffd166', '#f7c873', '#ffcad4', '#ffc8dd', '#ffa94d'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function burstSparkles(x, y, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.5 + 1.8;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    gravity: 0.09,
+                    drag: 0.975,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    size: Math.random() * 5 + 3,
+                    color: pastelPalette[Math.floor(Math.random() * pastelPalette.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.18,
+                    shape: Math.random() > 0.45 ? 'confetti' : 'circle'
+                });
+            }
+        }
+
+        function animateFx() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+
+                if (p.shape === 'confetti') {
+                    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            requestAnimationFrame(animateFx);
+        }
+        animateFx();
+
+        /* ==========================================================================
+           3. TOAST HELPER
+           ========================================================================== */
+        const toastEl = document.getElementById('toast');
+        function showToast(msg, duration = 2000) {
+            toastEl.textContent = msg;
+            toastEl.classList.remove('opacity-0', '-translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastEl.timer);
+            toastEl.timer = setTimeout(() => {
+                toastEl.classList.add('opacity-0', '-translate-y-4');
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+            }, duration);
+        }
+
+        /* ==========================================================================
+           4. STAGE 1 -> STAGE 2 -> STAGE 3 & 4 INTERACTIVE FLOW
+           ========================================================================== */
+        const giftStage = document.getElementById('giftStage');
+        const giftContainer = document.getElementById('giftContainer');
+        const giftBoxWrap = document.getElementById('giftBoxWrap');
+        const giftHint = document.getElementById('giftHint');
+
+        const cakeStage = document.getElementById('cakeStage');
+        const cakeWrap = document.getElementById('cakeWrap');
+        const candleFlame = document.getElementById('candleFlame');
+        const candleSmoke = document.getElementById('candleSmoke');
+        const cakePrompt = document.getElementById('cakePrompt');
+
+        const cardStage = document.getElementById('cardStage');
+        const greetingCard = document.getElementById('greetingCard');
+        const replayBtn = document.getElementById('replayBtn');
+        const ambientLayer = document.getElementById('ambientLayer');
+
+        let giftClicks = 0;
+        let isOpeningGift = false;
+        let candleLit = true;
+        let ambientInterval = null;
+
+        // Calculate a safe random viewport position that never clips off-screen
+        function getSafeRandomPosition() {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const boxW = Math.min(200, vw * 0.48);
+            const boxH = 220;
+
+            const padX = Math.max(boxW / 2 + 16, 95);
+            const padTop = Math.max(boxH / 2 + 65, 130);
+            const padBottom = Math.max(boxH / 2 + 30, 120);
+
+            const minX = padX;
+            const maxX = Math.max(minX + 10, vw - padX);
+            const minY = padTop;
+            const maxY = Math.max(minY + 10, vh - padBottom);
+
+            // Pick a spot noticeably away from current position
+            const currentRect = giftContainer.getBoundingClientRect();
+            const curX = currentRect.left + currentRect.width / 2;
+            const curY = currentRect.top + currentRect.height / 2;
+
+            let bestX = vw / 2, bestY = vh / 2;
+            for (let attempt = 0; attempt < 8; attempt++) {
+                const rx = minX + Math.random() * (maxX - minX);
+                const ry = minY + Math.random() * (maxY - minY);
+                const dist = Math.hypot(rx - curX, ry - curY);
+                bestX = rx;
+                bestY = ry;
+                if (dist > Math.min(vw, vh) * 0.28) break;
+            }
+            return { x: bestX, y: bestY };
+        }
+
+        // Stage 1: Gift Box Click Handler
+        giftContainer.addEventListener('click', () => {
+            if (isOpeningGift) return;
+
+            // Auto-start gentle music box on first click
+            if (giftClicks === 0) startMusic();
+
+            giftClicks++;
+
+            if (giftClicks === 1 || giftClicks === 2) {
+                playJumpSound();
+
+                // Squish animation
+                giftBoxWrap.classList.remove('gift-wiggle', 'gift-squish');
+                void giftBoxWrap.offsetWidth;
+                giftBoxWrap.classList.add('gift-squish');
+
+                // Jump to safe random position
+                const pos = getSafeRandomPosition();
+                giftContainer.style.left = `${pos.x}px`;
+                giftContainer.style.top = `${pos.y}px`;
+
+                // Sparkle trail at old spot
+                const rect = giftContainer.getBoundingClientRect();
+                burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+
+                if (giftClicks === 1) {
+                    showToast('嘿嘿，没抓到！再试一次~');
+                    giftHint.textContent = '抓紧我呀 🎁';
+                } else {
+                    showToast('差一点点！最后一次啦~');
+                    giftHint.textContent = '这次真的给你打开 🎁';
+                }
+
+                setTimeout(() => {
+                    giftBoxWrap.classList.remove('gift-squish');
+                    giftBoxWrap.classList.add('gift-wiggle');
+                }, 430);
+            } else if (giftClicks === 3) {
+                isOpeningGift = true;
+                giftHint.style.opacity = '0';
+
+                // Move back to center
+                giftContainer.style.left = '50%';
+                giftContainer.style.top = '50%';
+
+                // Shake excitedly once centered
+                setTimeout(() => {
+                    giftBoxWrap.classList.remove('gift-wiggle');
+                    giftBoxWrap.classList.add('gift-shake');
+                }, 420);
+
+                // Pop lid open with sparkles & confetti
+                setTimeout(() => {
+                    playPopOpenSound();
+                    giftBoxWrap.classList.remove('gift-shake');
+                    giftBoxWrap.classList.add('lid-opened');
+                    burstSparkles(window.innerWidth / 2, window.innerHeight / 2 - 20, 65);
+
+                    // Transition to Stage 2: Cake pops out!
+                    setTimeout(() => {
+                        giftStage.style.opacity = '0';
+                        giftStage.style.pointerEvents = 'none';
+                        cakeStage.classList.add('active');
+                        cakeWrap.classList.add('cake-pop');
+                    }, 380);
+                }, 1050);
+            }
+        });
+
+        // Stage 2: Blow Out the Single Candle
+        cakeWrap.addEventListener('click', () => {
+            if (!candleLit) return;
+            candleLit = false;
+
+            // Extinguish flame & show curling white smoke
+            candleFlame.classList.add('extinguished');
+            candleSmoke.classList.add('rising');
+            cakePrompt.classList.remove('animate-pulse');
+            cakePrompt.textContent = '愿望一定会实现 ✨';
+
+            playChimeSound();
+            const rect = cakeWrap.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.28, 55);
+
+            // Stage 3 & 4: Unfold Greeting Card after ~0.85s
+            setTimeout(() => {
+                cakeStage.classList.remove('active');
+                cardStage.classList.add('active');
+                greetingCard.classList.add('unfolded');
+
+                // Start continuous floating bubbles, hearts, flowers & little cakes!
+                startContinuousAmbient();
+            }, 850);
+        });
+
+        /* ==========================================================================
+           5. CONTINUOUS FLOATING PINK BUBBLES, HEARTS, FLOWERS & LITTLE CAKES
+           ========================================================================== */
+        const decorEmojis = [
+            '💖', '💗', '💕',          // Hearts (心心)
+            '🌸', '🌷', '🌼', '🌺',    // Flowers (花花)
+            '🎂', '🍰', '🧁'           // Little cakes (小蛋糕)
+        ];
+
+        function spawnFloatingItem(initialBurst = false) {
+            const isBubble = Math.random() < 0.42; // 42% glossy pink bubbles, 58% hearts/flowers/cakes
+            const el = document.createElement('div');
+
+            // Spawn around the edges & across the viewport so it surrounds the card beautifully
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            let startX, startY;
+
+            if (initialBurst) {
+                // Pop up suddenly all around the card
+                startX = Math.random() * (vw - 40) + 20;
+                startY = Math.random() * (vh - 60) + 30;
+            } else {
+                // Continuously appear around the screen and drift upward/diagonally
+                startX = Math.random() * (vw - 30) + 15;
+                startY = Math.random() * (vh * 0.85) + vh * 0.12;
+            }
+
+            const driftX = (Math.random() - 0.5) * 140;
+            const driftY = -(Math.random() * 140 + 90);
+            const rot = (Math.random() - 0.5) * 65;
+            const duration = Math.random() * 3.2 + 3.6; // 3.6s - 6.8s
+
+            el.style.left = `${startX}px`;
+            el.style.top = `${startY}px`;
+            el.style.setProperty('--dx', `${driftX}px`);
+            el.style.setProperty('--dy', `${driftY}px`);
+            el.style.setProperty('--rot', `${rot}deg`);
+            el.style.animation = `popAndFloat ${duration}s cubic-bezier(0.22, 1, 0.36, 1) forwards`;
+
+            if (isBubble) {
+                const size = Math.random() * 28 + 16; // 16px - 44px
+                el.className = 'pink-bubble';
+                el.style.width = `${size}px`;
+                el.style.height = `${size}px`;
+            } else {
+                const emoji = decorEmojis[Math.floor(Math.random() * decorEmojis.length)];
+                const fontSize = Math.random() * 16 + 20; // 20px - 36px
+                el.className = 'float-emoji';
+                el.textContent = emoji;
+                el.style.fontSize = `${fontSize}px`;
+            }
+
+            ambientLayer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000 + 100);
+        }
+
+        function startContinuousAmbient() {
+            stopContinuousAmbient();
+            // Immediate joyful burst around the unfolding card
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => spawnFloatingItem(true), i * 70);
+            }
+            // Endless continuous spawning
+            ambientInterval = setInterval(() => {
+                spawnFloatingItem(false);
+                if (Math.random() > 0.45) spawnFloatingItem(false);
+            }, 340);
+        }
+
+        function stopContinuousAmbient() {
+            if (ambientInterval) {
+                clearInterval(ambientInterval);
+                ambientInterval = null;
+            }
+            ambientLayer.innerHTML = '';
+        }
+
+        /* ==========================================================================
+           6. REPLAY BUTTON
+           ========================================================================== */
+        replayBtn.addEventListener('click', () => {
+            stopContinuousAmbient();
+
+            // Reset Stage 3 & 4
+            cardStage.classList.remove('active');
+            greetingCard.classList.remove('unfolded');
+
+            // Reset Stage 2
+            candleLit = true;
+            candleFlame.classList.remove('extinguished');
+            candleSmoke.classList.remove('rising');
+            cakeWrap.classList.remove('cake-pop');
+            cakePrompt.classList.add('animate-pulse');
+            cakePrompt.textContent = '许个愿，点一下蜡烛吹灭它吧 ✨';
+
+            // Reset Stage 1
+            giftClicks = 0;
+            isOpeningGift = false;
+            giftStage.style.opacity = '1';
+            giftStage.style.pointerEvents = 'none';
+            giftContainer.style.left = '50%';
+            giftContainer.style.top = '50%';
+            giftBoxWrap.classList.remove('lid-opened', 'gift-shake', 'gift-squish');
+            giftBoxWrap.classList.add('gift-wiggle');
+            giftHint.style.opacity = '1';
+            giftHint.textContent = '点开你的生日礼物 🎁';
+        });
+    </script>
+</body>
+</html>
